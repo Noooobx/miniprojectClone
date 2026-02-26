@@ -1,7 +1,6 @@
-import { useState } from "react";
+import BASE_URL from "../utils/constants";
 
 export default function CloudinaryUploadTest({ refreshProducts }) {
-  const baseUrl = import.meta.env.VITE_BASE_URL;
 
   const [productName, setProductName] = useState("");
   const [rate, setRate] = useState("");
@@ -69,7 +68,7 @@ export default function CloudinaryUploadTest({ refreshProducts }) {
 
     try {
       setLoading(true);
-      const response = await fetch(baseUrl + "/api/product/upload", {
+      const response = await fetch(`${BASE_URL}/api/product/upload`, {
         method: "POST",
         body: formData,
         credentials:"include"
@@ -124,7 +123,7 @@ export default function CloudinaryUploadTest({ refreshProducts }) {
       description: "",
     };
     try {
-      const response = await fetch(baseUrl + "/api/product/add/item", {
+      const response = await fetch(`${BASE_URL}/api/product/add/item`, {
         method: "POST",
         headers: {
           "Content-Type": "application/json"

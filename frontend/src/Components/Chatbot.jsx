@@ -1,9 +1,7 @@
-import { useState, useEffect, useRef } from "react";
-import { MessageCircle, X } from "lucide-react";
-import { motion, AnimatePresence } from "framer-motion";
+import { CHATBOT_URL } from "../utils/constants";
 
 export default function Chatbot() {
-  const baseUrl = import.meta.env.VITE_CHATBOT_URL;
+  const baseUrl = CHATBOT_URL;
   const [isOpen, setIsOpen] = useState(false);
   const [messages, setMessages] = useState([
     { text: "Hello! How can I assist you?", sender: "bot" },

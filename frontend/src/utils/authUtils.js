@@ -1,7 +1,8 @@
+import BASE_URL from "./constants";
+
 export const checkAuth = async () => {
-    const baseUrl = import.meta.env.VITE_BASE_URL;
     try {
-      const res = await fetch(`${baseUrl}/api/auth/check`, {
+      const res = await fetch(`${BASE_URL}/api/auth/check`, {
         credentials: "include",
       });
   

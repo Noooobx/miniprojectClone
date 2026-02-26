@@ -1,5 +1,4 @@
-import { useState } from "react";
-import { useNavigate } from "react-router-dom";
+import BASE_URL from "../utils/constants";
 
 export default function VerifyOTP() {
   const [otp, setOtp] = useState("");
@@ -13,7 +12,7 @@ export default function VerifyOTP() {
     setError(null);
 
     try {
-      const response = await fetch(`${import.meta.env.VITE_API_BASE_URL}/api/otp/verify`, {
+      const response = await fetch(`${BASE_URL}/api/otp/verify`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ email: localStorage.getItem("email"), otp }),

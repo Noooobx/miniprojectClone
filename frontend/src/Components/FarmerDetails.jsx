@@ -1,8 +1,7 @@
-import React, { useEffect, useState } from "react";
+import BASE_URL from "../utils/constants";
 
 const FarmerDetails = ({ id }) => {
     console.log(id)
-    const baseUrl = import.meta.env.VITE_BASE_URL;
   const [sellerDetails, setSellerDetails] = useState(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
@@ -10,7 +9,7 @@ const FarmerDetails = ({ id }) => {
   useEffect(() => {
     const fetchSellerDetails = async () => {
       try {
-        const res = await fetch(`${baseUrl}/api/user/${id}`);
+        const res = await fetch(`${BASE_URL}/api/user/${id}`);
         if (!res.ok) throw new Error("Failed to fetch farmer details");
         const data = await res.json();
         setSellerDetails(data);

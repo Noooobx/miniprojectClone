@@ -1,5 +1,4 @@
-import { useState } from "react";
-import { useParams } from "react-router-dom";
+import BASE_URL from "../utils/constants";
 
 const PickupForm = () => {
     const { id } = useParams();
@@ -15,12 +14,11 @@ const PickupForm = () => {
       [e.target.name]: e.target.value
     });
   };
-  const backendUrl = import.meta.env.VITE_BACKEND_URL || "http://localhost:5000";
-  const baserUrl = `${backendUrl}/api/success`;
+  const baserUrl = `${BASE_URL}/api/success`;
   const handleSubmit = async (e) => {
     e.preventDefault();
     try {
-      const response = await fetch(`${backendUrl}/api/success/auction-orders/${id}`, {
+      const response = await fetch(`${BASE_URL}/api/success/auction-orders/${id}`, {
         method: "PUT",
         headers: {
           "Content-Type": "application/json",

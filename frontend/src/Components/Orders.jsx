@@ -1,25 +1,14 @@
-import React, { useState, useEffect } from "react";
-import { useNavigate } from "react-router-dom";
-import {
-  Package,
-  Truck,
-  XCircle,
-  User,
-  Store,
-  Calendar,
-  MapPin,
-} from "lucide-react";
+import BASE_URL from "../utils/constants";
 
 const Orders = () => {
   const [orders, setOrders] = useState([]);
   const [error, setError] = useState("");
   const navigate = useNavigate();
-  const baseUrl = import.meta.env.VITE_BASE_URL;
 
   // Fetch orders from the backend
   const fetchOrders = async () => {
     try {
-      const response = await fetch(baseUrl + "/api/orders", {
+      const response = await fetch(BASE_URL + "/api/orders", {
         credentials: "include",
       });
 
@@ -56,7 +45,7 @@ const Orders = () => {
   const handleOrderPickedUp = async (orderId) => {
     try {
       console.log(orderId);
-      const response = await fetch(`${baseUrl}/api/orders/${orderId}/pickup`, {
+      const response = await fetch(`${BASE_URL}/api/orders/${orderId}/pickup`, {
         method: "PATCH",
         credentials: "include",
       });
@@ -79,7 +68,7 @@ const Orders = () => {
   const handleCancelOrder = async (orderId) => {
     try {
       const response = await fetch(
-        `${baseUrl}/api/orders/${orderId}/cancel`,
+        `${BASE_URL}/api/orders/${orderId}/cancel`,
         {
           method: "PATCH",
         }

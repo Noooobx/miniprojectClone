@@ -1,11 +1,6 @@
-import { useState, useEffect } from "react";
-import axios from "axios";
-import { useNavigate } from "react-router-dom";
-import { Clock, ImageOff, IndianRupee, ArrowUpRight } from "lucide-react";
-import LoadingSpinner from "./LoadingSpinner"; // Assuming you have the LoadingSpinner component imported
+import BASE_URL from "../utils/constants";
 
 export default function OngoingAuctions() {
-  const baseUrl = import.meta.env.VITE_BASE_URL;
   const [auctions, setAuctions] = useState([]);
   const [error, setError] = useState(null);
   const [bidAmount, setBidAmount] = useState({});
@@ -16,7 +11,7 @@ export default function OngoingAuctions() {
   useEffect(() => {
     const fetchBids = async () => {
       try {
-        const res = await axios.get(`${baseUrl}/api/auctions/ongoing`, {
+        const res = await axios.get(`${BASE_URL}/api/auctions/ongoing`, {
           withCredentials: true,
         });
         console.log(res);
@@ -76,7 +71,7 @@ export default function OngoingAuctions() {
       if (!amount || amount <= 0) return alert("Enter a valid bid amount");
 
       const result = await axios.post(
-        `${baseUrl}/api/auctions/${auctionId}/bid`,
+        `${BASE_URL}/api/auctions/${auctionId}/bid`,
         { amount }, // For now static
         { withCredentials: true } // Ensures cookies (e.g., authentication token) are included
       );

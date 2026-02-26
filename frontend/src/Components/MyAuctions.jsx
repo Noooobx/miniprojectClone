@@ -1,11 +1,6 @@
-import { useState, useEffect } from "react";
-import axios from "axios";
-import { useNavigate } from "react-router-dom";
-import { Loader2, Trash2 } from "lucide-react";
-import toast from "react-hot-toast";
+import BASE_URL from "../utils/constants";
 
 export default function MyAuctions() {
-  const baseUrl = import.meta.env.VITE_BASE_URL;
   const [auctions, setAuctions] = useState([]);
   const [error, setError] = useState(null);
   const [loading, setLoading] = useState(true);
@@ -14,7 +9,7 @@ export default function MyAuctions() {
   useEffect(() => {
     const fetchAuctions = async () => {
       try {
-        const res = await axios.get(`${baseUrl}/api/auctions/seller/list`, {
+        const res = await axios.get(`${BASE_URL}/api/auctions/seller/list`, {
           withCredentials: true,
         });
         setAuctions(res.data);
@@ -32,7 +27,7 @@ export default function MyAuctions() {
       return;
     }
     try {
-      await axios.delete(`${baseUrl}/api/auctions/${auctionId}`, {
+      await axios.delete(`${BASE_URL}/api/auctions/${auctionId}`, {
         withCredentials: true,
       });
       setAuctions((prev) => prev.filter((auction) => auction._id !== auctionId));

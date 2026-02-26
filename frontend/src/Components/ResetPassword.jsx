@@ -1,9 +1,6 @@
-import axios from "axios";
-import { useState } from "react";
-import { useNavigate } from "react-router-dom";
+import BASE_URL from "../utils/constants";
 
 export default function ResetPassword() {
-  const baseUrl = import.meta.env.VITE_BASE_URL;
   const navigate = useNavigate();
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
@@ -21,7 +18,7 @@ export default function ResetPassword() {
   const sendEmailVerification = async () => {
     setError(null);
     try {
-      const response = await fetch(`${baseUrl}/api/login-send-otp`, {
+      const response = await fetch(`${BASE_URL}/api/login-send-otp`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ email }),
@@ -38,7 +35,7 @@ export default function ResetPassword() {
   const verifyOtp = async () => {
     setError(null);
     try {
-      const response = await fetch(`${baseUrl}/api/login-verify-otp`, {
+      const response = await fetch(`${BASE_URL}/api/login-verify-otp`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ email, otp }),
@@ -62,7 +59,7 @@ export default function ResetPassword() {
     if (emailVerified) {
       try {
         const response = await axios.post(
-          `${baseUrl}/api/auth/reset-password/${email}`,
+          `${BASE_URL}/api/auth/reset-password/${email}`,
           { password }
         );
         navigate("/login");

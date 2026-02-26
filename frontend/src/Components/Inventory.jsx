@@ -3,7 +3,7 @@ import AddProduct from "./AddProduct";
 import { Link } from "react-router-dom";
 import LoadingSpinner from "./LoadingSpinner"; // Import your Loading Spinner Component
 
-const baseUrl = import.meta.env.VITE_BASE_URL;
+import BASE_URL from "../utils/constants";
 
 const Inventory = () => {
   const [products, setProducts] = useState([]);
@@ -13,7 +13,7 @@ const Inventory = () => {
   const fetchProducts = useCallback(async () => {
     setLoading(true); // Set loading to true before starting fetch
     try {
-      const response = await fetch(`${baseUrl}/api/product/listings/seller`, {
+      const response = await fetch(`${BASE_URL}/api/product/listings/seller`, {
         credentials: "include",
       });
       const { data } = await response.json();
@@ -45,7 +45,7 @@ const Inventory = () => {
         video: newProduct.video || "",
       };
 
-      const response = await fetch(`${baseUrl}/api/product/add/item`, {
+      const response = await fetch(`${BASE_URL}/api/product/add/item`, {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
@@ -66,7 +66,7 @@ const Inventory = () => {
 
   const handleDeleteProduct = async (id) => {
     try {
-      const response = await fetch(`${baseUrl}/api/product/remove`, {
+      const response = await fetch(`${BASE_URL}/api/product/remove`, {
         method: "DELETE",
         credentials: "include",
       });

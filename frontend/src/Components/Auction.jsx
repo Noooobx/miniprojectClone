@@ -1,7 +1,6 @@
-import { useState } from "react";
+import BASE_URL from "../utils/constants";
 
 export default function AuctionForm() {
-  const baseUrl = import.meta.env.VITE_BASE_URL;
 
   const [auction, setAuction] = useState({
     title: "",
@@ -25,7 +24,7 @@ export default function AuctionForm() {
     e.preventDefault();
     try {
 
-      const response = await fetch(baseUrl + "/api/auctions/create", {
+      const response = await fetch(`${BASE_URL}/api/auctions/create`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({

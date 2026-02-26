@@ -1,7 +1,6 @@
-import { useState } from "react";
+import BASE_URL from "../utils/constants";
 
 export default function CloudinaryUploadTest() {
-  const baseUrl = import.meta.env.VITE_BASE_URL;
   const [image, setImage] = useState(null);
   const [imageUrl, setImageUrl] = useState("");
   const [loading, setLoading] = useState(false);
@@ -18,7 +17,7 @@ export default function CloudinaryUploadTest() {
     
     try {
       setLoading(true);
-      const response = await fetch(baseUrl+"/api/product/upload", {
+      const response = await fetch(`${BASE_URL}/api/product/upload`, {
         method: "POST",
         body: formData,
       });

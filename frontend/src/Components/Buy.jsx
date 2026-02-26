@@ -1,8 +1,4 @@
-import { useEffect, useState } from "react";
-import { Link, useNavigate } from "react-router-dom";
-import { motion } from "framer-motion";
-import LoadingSpinner from "./LoadingSpinner";
-import { checkAuth } from "../utils/authUtils"; // Ensure correct import path
+import BASE_URL from "../utils/constants";
 
 export default function Buy() {
   const [listings, setListings] = useState([]);
@@ -20,9 +16,8 @@ export default function Buy() {
       }
 
       // Fetch listings only if authenticated
-      const baseUrl = import.meta.env.VITE_BASE_URL;
       try {
-        const res = await fetch(`${baseUrl}/api/product/listings`, {
+        const res = await fetch(`${BASE_URL}/api/product/listings`, {
           credentials: "include",
         });
         const data = await res.json();

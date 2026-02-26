@@ -1,11 +1,8 @@
-import React, { useState, useEffect } from "react";
-import { useLocation } from "react-router-dom";
-import { motion } from "framer-motion";
+import BASE_URL from "../utils/constants";
 
 const ConfirmBuy = () => {
   const location = useLocation();
   const product = location.state?.product || {};
-  const baseUrl = import.meta.env.VITE_BASE_URL;
 
   const [quantity, setQuantity] = useState(1);
   const [pickupLocation, setPickupLocation] = useState("");
@@ -15,29 +12,6 @@ const ConfirmBuy = () => {
 
   // Fetch authenticated user details
   useEffect(() => {
-    // const fetchUser = async () => {
-    //   try {
-    //     const response = await fetch("http://localhost:5000/api/users/me", {
-    //       method: "GET",
-    //       headers: {
-    //         "Content-Type": "application/json",
-    //         "Authorization": `Bearer ${localStorage.getItem("token")}`, // Assuming token is stored in localStorage
-    //       },
-    //     });
-
-    //     const data = await response.json();
-    //     if (data.success) {
-    //       setUser(data.user); // Store user data
-    //     } else {
-    //       setError("User not found. Please log in.");
-    //     }
-    //   } catch (err) {
-    //     console.error("Error fetching user:", err);
-    //     setError("Failed to fetch user details.");
-    //   }
-    // };
-
-    // fetchUser();
   }, []);
 
   const handleOrder = async () => {
@@ -56,7 +30,7 @@ const ConfirmBuy = () => {
 
     try {
       // Make an API call to create the order
-      const response = await fetch(baseUrl+"/api/orders", {
+      const response = await fetch(`${BASE_URL}/api/orders`, {
         method: "POST",
         headers: {
           "Content-Type": "application/json",

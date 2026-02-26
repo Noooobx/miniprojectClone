@@ -1,6 +1,4 @@
-import React, { useState } from "react";
-import { motion, AnimatePresence } from "framer-motion";
-import { Loader2, Leaf, Sparkles } from "lucide-react";
+import { PYTHON_SERVER_URL } from "../utils/constants";
 
 export default function YieldPrediction() {
   const [form, setForm] = useState({
@@ -46,7 +44,7 @@ export default function YieldPrediction() {
       const fertilizerGrams = parseFloat(form.fertilizer) * 1000;
       const pesticideGrams = parseFloat(form.pesticide) * 1000;
 
-      const response = await fetch(`${import.meta.env.VITE_PYTHON_SERVER_URL}/predict`, {
+      const response = await fetch(`${PYTHON_SERVER_URL}/predict`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
